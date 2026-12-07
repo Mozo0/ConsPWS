@@ -1,0 +1,876 @@
+{
+  "name": "rule80_seed3",
+  "config": {
+    "seed": 3,
+    "name": "rule80_seed3",
+    "num_states": 6,
+    "num_frames": 1200,
+    "frame_seconds": 10,
+    "start_date": "2026-08-01",
+    "start_time": "00:00:00",
+    "levels": 3,
+    "attr_ranges": {
+      "wob": [
+        0.0,
+        30.0
+      ],
+      "rpm": [
+        0.0,
+        120.0
+      ],
+      "qpdm": [
+        0.0,
+        60.0
+      ],
+      "torque": [
+        0.0,
+        40.0
+      ],
+      "spp": [
+        0.0,
+        30.0
+      ],
+      "hook_load": [
+        900.0,
+        1300.0
+      ]
+    },
+    "fixed_attrs": {
+      "depth": 3000.0,
+      "bit_depth": 3000.0,
+      "mw_in": 1.2
+    },
+    "stay_prob": 0.5,
+    "rise_fall_prob": 0.35,
+    "ignore_prob": 0.15,
+    "noise_scale": 0.04,
+    "gap_frac": 0.5,
+    "stay_in_state_prob": 0.85,
+    "min_dwell": 8,
+    "max_dwell": 60,
+    "rules_per_state_min": 2,
+    "rules_per_state_max": 3,
+    "conditions_per_rule_min": 2,
+    "conditions_per_rule_max": 4,
+    "threshold_jitter": 0.15,
+    "wrong_attr_prob": 0.8,
+    "wrong_range_prob": 0.8,
+    "target_precision": 0.7,
+    "min_recall": 0.05,
+    "weight_min": 2.5,
+    "weight_max": 5.0,
+    "extra_edge_prob": 0.25,
+    "min_out_degree": 2
+  },
+  "states": [
+    {
+      "name": "S0",
+      "regimes": {
+        "wob": {
+          "attr": "wob",
+          "kind": "stay",
+          "entry_lo": 20.0,
+          "entry_hi": 30.0,
+          "exit_lo": 20.0,
+          "exit_hi": 30.0,
+          "noise": 1.2
+        },
+        "rpm": {
+          "attr": "rpm",
+          "kind": "stay",
+          "entry_lo": 80.0,
+          "entry_hi": 120.0,
+          "exit_lo": 80.0,
+          "exit_hi": 120.0,
+          "noise": 4.8
+        },
+        "qpdm": {
+          "attr": "qpdm",
+          "kind": "stay",
+          "entry_lo": 20.0,
+          "entry_hi": 40.0,
+          "exit_lo": 20.0,
+          "exit_hi": 40.0,
+          "noise": 2.4
+        },
+        "torque": {
+          "attr": "torque",
+          "kind": "stay",
+          "entry_lo": 0.0,
+          "entry_hi": 13.333333333333334,
+          "exit_lo": 0.0,
+          "exit_hi": 13.333333333333334,
+          "noise": 1.6
+        },
+        "spp": {
+          "attr": "spp",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 30.0,
+          "exit_hi": 30.0,
+          "noise": 1.2
+        },
+        "hook_load": {
+          "attr": "hook_load",
+          "kind": "stay",
+          "entry_lo": 1166.6666666666667,
+          "entry_hi": 1300.0,
+          "exit_lo": 1166.6666666666667,
+          "exit_hi": 1300.0,
+          "noise": 16.0
+        }
+      }
+    },
+    {
+      "name": "S1",
+      "regimes": {
+        "wob": {
+          "attr": "wob",
+          "kind": "stay",
+          "entry_lo": 20.0,
+          "entry_hi": 30.0,
+          "exit_lo": 20.0,
+          "exit_hi": 30.0,
+          "noise": 1.2
+        },
+        "rpm": {
+          "attr": "rpm",
+          "kind": "stay",
+          "entry_lo": 80.0,
+          "entry_hi": 120.0,
+          "exit_lo": 80.0,
+          "exit_hi": 120.0,
+          "noise": 4.8
+        },
+        "qpdm": {
+          "attr": "qpdm",
+          "kind": "stay",
+          "entry_lo": 40.0,
+          "entry_hi": 60.0,
+          "exit_lo": 40.0,
+          "exit_hi": 60.0,
+          "noise": 2.4
+        },
+        "torque": {
+          "attr": "torque",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 40.0,
+          "exit_hi": 40.0,
+          "noise": 1.6
+        },
+        "spp": {
+          "attr": "spp",
+          "kind": "stay",
+          "entry_lo": 0.0,
+          "entry_hi": 10.0,
+          "exit_lo": 0.0,
+          "exit_hi": 10.0,
+          "noise": 1.2
+        },
+        "hook_load": {
+          "attr": "hook_load",
+          "kind": "ignore",
+          "entry_lo": 900.0,
+          "entry_hi": 900.0,
+          "exit_lo": 1300.0,
+          "exit_hi": 1300.0,
+          "noise": 16.0
+        }
+      }
+    },
+    {
+      "name": "S2",
+      "regimes": {
+        "wob": {
+          "attr": "wob",
+          "kind": "fall",
+          "entry_lo": 10.0,
+          "entry_hi": 20.0,
+          "exit_lo": 0.0,
+          "exit_hi": 10.0,
+          "noise": 1.2
+        },
+        "rpm": {
+          "attr": "rpm",
+          "kind": "stay",
+          "entry_lo": 80.0,
+          "entry_hi": 120.0,
+          "exit_lo": 80.0,
+          "exit_hi": 120.0,
+          "noise": 4.8
+        },
+        "qpdm": {
+          "attr": "qpdm",
+          "kind": "stay",
+          "entry_lo": 0.0,
+          "entry_hi": 20.0,
+          "exit_lo": 0.0,
+          "exit_hi": 20.0,
+          "noise": 2.4
+        },
+        "torque": {
+          "attr": "torque",
+          "kind": "stay",
+          "entry_lo": 13.333333333333334,
+          "entry_hi": 26.666666666666668,
+          "exit_lo": 13.333333333333334,
+          "exit_hi": 26.666666666666668,
+          "noise": 1.6
+        },
+        "spp": {
+          "attr": "spp",
+          "kind": "fall",
+          "entry_lo": 20.0,
+          "entry_hi": 30.0,
+          "exit_lo": 10.0,
+          "exit_hi": 20.0,
+          "noise": 1.2
+        },
+        "hook_load": {
+          "attr": "hook_load",
+          "kind": "stay",
+          "entry_lo": 1166.6666666666667,
+          "entry_hi": 1300.0,
+          "exit_lo": 1166.6666666666667,
+          "exit_hi": 1300.0,
+          "noise": 16.0
+        }
+      }
+    },
+    {
+      "name": "S3",
+      "regimes": {
+        "wob": {
+          "attr": "wob",
+          "kind": "stay",
+          "entry_lo": 0.0,
+          "entry_hi": 10.0,
+          "exit_lo": 0.0,
+          "exit_hi": 10.0,
+          "noise": 1.2
+        },
+        "rpm": {
+          "attr": "rpm",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 120.0,
+          "exit_hi": 120.0,
+          "noise": 4.8
+        },
+        "qpdm": {
+          "attr": "qpdm",
+          "kind": "stay",
+          "entry_lo": 0.0,
+          "entry_hi": 20.0,
+          "exit_lo": 0.0,
+          "exit_hi": 20.0,
+          "noise": 2.4
+        },
+        "torque": {
+          "attr": "torque",
+          "kind": "stay",
+          "entry_lo": 13.333333333333334,
+          "entry_hi": 26.666666666666668,
+          "exit_lo": 13.333333333333334,
+          "exit_hi": 26.666666666666668,
+          "noise": 1.6
+        },
+        "spp": {
+          "attr": "spp",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 30.0,
+          "exit_hi": 30.0,
+          "noise": 1.2
+        },
+        "hook_load": {
+          "attr": "hook_load",
+          "kind": "stay",
+          "entry_lo": 1166.6666666666667,
+          "entry_hi": 1300.0,
+          "exit_lo": 1166.6666666666667,
+          "exit_hi": 1300.0,
+          "noise": 16.0
+        }
+      }
+    },
+    {
+      "name": "S4",
+      "regimes": {
+        "wob": {
+          "attr": "wob",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 30.0,
+          "exit_hi": 30.0,
+          "noise": 1.2
+        },
+        "rpm": {
+          "attr": "rpm",
+          "kind": "stay",
+          "entry_lo": 80.0,
+          "entry_hi": 120.0,
+          "exit_lo": 80.0,
+          "exit_hi": 120.0,
+          "noise": 4.8
+        },
+        "qpdm": {
+          "attr": "qpdm",
+          "kind": "fall",
+          "entry_lo": 20.0,
+          "entry_hi": 40.0,
+          "exit_lo": 0.0,
+          "exit_hi": 20.0,
+          "noise": 2.4
+        },
+        "torque": {
+          "attr": "torque",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 40.0,
+          "exit_hi": 40.0,
+          "noise": 1.6
+        },
+        "spp": {
+          "attr": "spp",
+          "kind": "fall",
+          "entry_lo": 10.0,
+          "entry_hi": 20.0,
+          "exit_lo": 0.0,
+          "exit_hi": 10.0,
+          "noise": 1.2
+        },
+        "hook_load": {
+          "attr": "hook_load",
+          "kind": "stay",
+          "entry_lo": 1166.6666666666667,
+          "entry_hi": 1300.0,
+          "exit_lo": 1166.6666666666667,
+          "exit_hi": 1300.0,
+          "noise": 16.0
+        }
+      }
+    },
+    {
+      "name": "S5",
+      "regimes": {
+        "wob": {
+          "attr": "wob",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 30.0,
+          "exit_hi": 30.0,
+          "noise": 1.2
+        },
+        "rpm": {
+          "attr": "rpm",
+          "kind": "stay",
+          "entry_lo": 0.0,
+          "entry_hi": 40.0,
+          "exit_lo": 0.0,
+          "exit_hi": 40.0,
+          "noise": 4.8
+        },
+        "qpdm": {
+          "attr": "qpdm",
+          "kind": "fall",
+          "entry_lo": 20.0,
+          "entry_hi": 40.0,
+          "exit_lo": 0.0,
+          "exit_hi": 20.0,
+          "noise": 2.4
+        },
+        "torque": {
+          "attr": "torque",
+          "kind": "stay",
+          "entry_lo": 13.333333333333334,
+          "entry_hi": 26.666666666666668,
+          "exit_lo": 13.333333333333334,
+          "exit_hi": 26.666666666666668,
+          "noise": 1.6
+        },
+        "spp": {
+          "attr": "spp",
+          "kind": "ignore",
+          "entry_lo": 0.0,
+          "entry_hi": 0.0,
+          "exit_lo": 30.0,
+          "exit_hi": 30.0,
+          "noise": 1.2
+        },
+        "hook_load": {
+          "attr": "hook_load",
+          "kind": "ignore",
+          "entry_lo": 900.0,
+          "entry_hi": 900.0,
+          "exit_lo": 1300.0,
+          "exit_hi": 1300.0,
+          "noise": 16.0
+        }
+      }
+    }
+  ],
+  "edges": [
+    [
+      "S0",
+      "S1"
+    ],
+    [
+      "S0",
+      "S4"
+    ],
+    [
+      "S3",
+      "S2"
+    ],
+    [
+      "S3",
+      "S5"
+    ],
+    [
+      "S4",
+      "S3"
+    ]
+  ],
+  "rules": [
+    {
+      "name": "WL_S0_R0",
+      "state_label": "S0",
+      "weight": 3.29,
+      "conditions": [
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 23.434,
+          "hi": 30.0
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 23.465,
+          "hi": 30.0
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 24.765,
+          "hi": 27.785
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 5.978,
+          "hi": 19.537
+        }
+      ]
+    },
+    {
+      "name": "WL_S0_R1",
+      "state_label": "S0",
+      "weight": 4.76,
+      "conditions": [
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 15.965,
+          "hi": 32.823
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 19.254,
+          "hi": 30.0
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 1.031,
+          "hi": 16.204
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 8.756,
+          "hi": 23.014
+        }
+      ]
+    },
+    {
+      "name": "WL_S0_R2",
+      "state_label": "S0",
+      "weight": 4.84,
+      "conditions": [
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 8.24,
+          "hi": 19.945
+        },
+        {
+          "attr": "hook_load",
+          "op": "in_range",
+          "lo": 1157.063,
+          "hi": 1238.545
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 27.718,
+          "hi": 30.0
+        },
+        {
+          "attr": "hook_load",
+          "op": "in_range",
+          "lo": 926.802,
+          "hi": 1040.166
+        }
+      ]
+    },
+    {
+      "name": "WL_S1_R0",
+      "state_label": "S1",
+      "weight": 3.12,
+      "conditions": [
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 10.056,
+          "hi": 17.372
+        },
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 38.788,
+          "hi": 85.263
+        },
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 104.967,
+          "hi": 120.0
+        },
+        {
+          "attr": "hook_load",
+          "op": "in_range",
+          "lo": 1114.287,
+          "hi": 1209.66
+        }
+      ]
+    },
+    {
+      "name": "WL_S1_R1",
+      "state_label": "S1",
+      "weight": 4.26,
+      "conditions": [
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 88.747,
+          "hi": 108.291
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 43.109,
+          "hi": 60.0
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 27.609,
+          "hi": 30.0
+        }
+      ]
+    },
+    {
+      "name": "WL_S2_R0",
+      "state_label": "S2",
+      "weight": 3.34,
+      "conditions": [
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 66.087,
+          "hi": 93.575
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 30.211,
+          "hi": 34.868
+        },
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 89.422,
+          "hi": 110.325
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 28.092,
+          "hi": 36.403
+        }
+      ]
+    },
+    {
+      "name": "WL_S2_R1",
+      "state_label": "S2",
+      "weight": 4.85,
+      "conditions": [
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 12.403,
+          "hi": 34.567
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 6.168,
+          "hi": 14.247
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 2.929,
+          "hi": 12.436
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 16.403,
+          "hi": 30.0
+        }
+      ]
+    },
+    {
+      "name": "WL_S2_R2",
+      "state_label": "S2",
+      "weight": 4.99,
+      "conditions": [
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 18.964,
+          "hi": 38.938
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 17.111,
+          "hi": 32.616
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 11.975,
+          "hi": 29.613
+        }
+      ]
+    },
+    {
+      "name": "WL_S3_R0",
+      "state_label": "S3",
+      "weight": 3.2,
+      "conditions": [
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 111.616,
+          "hi": 120.0
+        },
+        {
+          "attr": "hook_load",
+          "op": "in_range",
+          "lo": 1112.345,
+          "hi": 1228.796
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 0.058,
+          "hi": 14.838
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 58.757,
+          "hi": 60.0
+        }
+      ]
+    },
+    {
+      "name": "WL_S3_R1",
+      "state_label": "S3",
+      "weight": 3.15,
+      "conditions": [
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 0.0,
+          "hi": 4.462
+        },
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 36.178,
+          "hi": 40.0
+        },
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 13.501,
+          "hi": 18.534
+        },
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 16.729,
+          "hi": 23.415
+        }
+      ]
+    },
+    {
+      "name": "WL_S4_R0",
+      "state_label": "S4",
+      "weight": 2.73,
+      "conditions": [
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 1.493,
+          "hi": 21.42
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 7.421,
+          "hi": 10.753
+        },
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 20.353,
+          "hi": 37.311
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 0.997,
+          "hi": 5.222
+        }
+      ]
+    },
+    {
+      "name": "WL_S5_R0",
+      "state_label": "S5",
+      "weight": 3.57,
+      "conditions": [
+        {
+          "attr": "wob",
+          "op": "in_range",
+          "lo": 26.909,
+          "hi": 30.0
+        },
+        {
+          "attr": "hook_load",
+          "op": "in_range",
+          "lo": 1201.861,
+          "hi": 1300.0
+        },
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 15.121,
+          "hi": 21.495
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 10.977,
+          "hi": 32.439
+        }
+      ]
+    },
+    {
+      "name": "WL_S5_R1",
+      "state_label": "S5",
+      "weight": 4.01,
+      "conditions": [
+        {
+          "attr": "rpm",
+          "op": "in_range",
+          "lo": 7.511,
+          "hi": 39.677
+        },
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 11.138,
+          "hi": 17.738
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 4.659,
+          "hi": 10.41
+        }
+      ]
+    },
+    {
+      "name": "WL_S5_R2",
+      "state_label": "S5",
+      "weight": 3.43,
+      "conditions": [
+        {
+          "attr": "torque",
+          "op": "in_range",
+          "lo": 19.423,
+          "hi": 25.572
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 18.374,
+          "hi": 20.287
+        },
+        {
+          "attr": "spp",
+          "op": "in_range",
+          "lo": 3.482,
+          "hi": 6.672
+        },
+        {
+          "attr": "qpdm",
+          "op": "in_range",
+          "lo": 6.147,
+          "hi": 27.202
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "num_frames": 1200,
+    "num_states": 6,
+    "num_edges": 5,
+    "num_rules": 14,
+    "state_counts": {
+      "S0": 208,
+      "S1": 112,
+      "S4": 190,
+      "S3": 379,
+      "S2": 142,
+      "S5": 169
+    },
+    "graph_density": 0.333
+  }
+}
